@@ -1,0 +1,8 @@
+FROM node:22-slim
+ARG NPM_REGISTRY=https://registry.npmmirror.com
+WORKDIR /ui
+COPY frontend/package.json frontend/package-lock.json ./
+RUN npm ci --registry "$NPM_REGISTRY" --fetch-timeout=120000 --fetch-retries=5
+COPY frontend/ ./
+EXPOSE 5173
+CMD ["npm", "run", "dev", "--", "--host", "0.0.0.0"]
