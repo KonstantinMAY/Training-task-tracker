@@ -1,0 +1,11 @@
+.git
+**/node_modules
+**/.venv
+**/__pycache__
+**/*.pyc
+**/*.db
+**/dist
+mobile
+docs
+README.md
+Dockerfile.frontend
